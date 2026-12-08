@@ -1,7 +1,7 @@
 
-R Under development (unstable) (2026-02-12 r89409 ucrt) -- "Unsuffered Consequences"
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
 Copyright (C) 2026 The R Foundation for Statistical Computing
-Platform: x86_64-w64-mingw32/x64
+Platform: x86_64-pc-linux-gnu
 
 R is free software and comes with ABSOLUTELY NO WARRANTY.
 You are welcome to redistribute it under certain conditions.
@@ -168,22 +168,9 @@ y    1 104 333760   -40 [y]
 > # handle factors, when going to stars?
 > k_sp_grd$cls = cut(k_sp_grd$var1.pred, c(0, 5, 6, 7, 8, 9))
 > if (require(raster, quietly = TRUE)) {
-+  print(st_as_stars(raster::stack(k_sp_grd))) # check
++  x = st_as_stars(raster::stack(k_sp_grd))
 +  print(all.equal(st_redimension(st_as_stars(k_sp_grd)), st_as_stars(raster::stack(k_sp_grd)), check.attributes=FALSE))
 + }
-stars object with 3 dimensions and 1 attribute
-attribute(s):
-                Min.   1st Qu. Median     Mean  3rd Qu.     Max.   NAs
-var1.pred  0.0854949 0.2116778      2 2.710347 5.237542 7.439991 15027
-dimension(s):
-     from  to offset delta              refsys                          values
-x       1  78 178440    40 Amersfoort / RD New                            NULL
-y       1 104 333760   -40 Amersfoort / RD New                            NULL
-band    1   3     NA    NA                  NA var1.pred, var1.var , cls      
-     x/y
-x    [x]
-y    [y]
-band    
 [1] TRUE
 > 
 > suppressPackageStartupMessages(library(spacetime))
@@ -414,8 +401,8 @@ drawing 5 multivariate GLS realisations of beta...
 stars object with 3 dimensions and 2 attributes
 attribute(s):
           Min.   1st Qu.   Median     Mean  3rd Qu.      Max.   NAs
-zinc  101.7643 199.48523 300.2140 399.7954 544.0229 1817.2057 25045
-lead   32.7799  73.01782 107.9339 133.1702 178.8162  638.9396 25045
+zinc  101.7643 199.59256 300.2140 399.8017 544.0327 1817.2057 25045
+lead   32.7799  73.03151 107.9339 133.1725 178.8162  638.9396 25045
 dimension(s):
        from  to offset delta        values x/y
 x         1  78 178440    40          NULL [x]
@@ -425,4 +412,4 @@ sample    1   5     NA    NA sim1,...,sim5
 > 
 > proc.time()
    user  system elapsed 
-  11.04    0.64   11.70 
+  6.931   0.232   5.162 

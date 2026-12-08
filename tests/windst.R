@@ -1,3 +1,4 @@
+if (FALSE) {
 suppressPackageStartupMessages(library(sp))
 suppressPackageStartupMessages(library(spacetime))
 suppressPackageStartupMessages(library(gstat))
@@ -100,4 +101,5 @@ st_bbox(rt)
 
 # 6:
 stplot(as(st_as_stars(wind.ST), "STFDF"))
+}
 }

@@ -1,5 +1,5 @@
 
-R version 4.5.3 (2026-03-11) -- "Reassured Reassurer"
+R version 4.6.2 (2026-10-29) -- "Diversified Portfolio"
 Copyright (C) 2026 The R Foundation for Statistical Computing
 Platform: x86_64-pc-linux-gnu
 
@@ -15,37 +15,38 @@ Type 'demo()' for some demos, 'help()' for on-line help, or
 'help.start()' for an HTML browser interface to help.
 Type 'q()' to quit R.
 
-> suppressPackageStartupMessages(library(sp))
-> suppressPackageStartupMessages(library(spacetime))
-> suppressPackageStartupMessages(library(gstat))
-> suppressPackageStartupMessages(library(stars))
-> 
-> Sys.unsetenv("KMP_DEVICE_THREAD_LIMIT")
-> Sys.unsetenv("KMP_ALL_THREADS")
-> Sys.unsetenv("KMP_TEAMS_THREAD_LIMIT")
-> Sys.unsetenv("OMP_THREAD_LIMIT")
-> 
-> data(wind)
-> wind.loc$y = as.numeric(char2dms(as.character(wind.loc[["Latitude"]])))
-> wind.loc$x = as.numeric(char2dms(as.character(wind.loc[["Longitude"]])))
-> coordinates(wind.loc) = ~x+y
-> proj4string(wind.loc) = "+proj=longlat +datum=WGS84 +ellps=WGS84"
-> 
-> wind$time = ISOdate(wind$year+1900, wind$month, wind$day)
-> wind$jday = as.numeric(format(wind$time, '%j'))
-> stations = 4:15
-> windsqrt = sqrt(0.5148 * wind[stations]) # knots -> m/s
-> Jday = 1:366
-> daymeans = colMeans(
+> if (FALSE) {
++ suppressPackageStartupMessages(library(sp))
++ suppressPackageStartupMessages(library(spacetime))
++ suppressPackageStartupMessages(library(gstat))
++ suppressPackageStartupMessages(library(stars))
++ 
++ Sys.unsetenv("KMP_DEVICE_THREAD_LIMIT")
++ Sys.unsetenv("KMP_ALL_THREADS")
++ Sys.unsetenv("KMP_TEAMS_THREAD_LIMIT")
++ Sys.unsetenv("OMP_THREAD_LIMIT")
++ 
++ data(wind)
++ wind.loc$y = as.numeric(char2dms(as.character(wind.loc[["Latitude"]])))
++ wind.loc$x = as.numeric(char2dms(as.character(wind.loc[["Longitude"]])))
++ coordinates(wind.loc) = ~x+y
++ proj4string(wind.loc) = "+proj=longlat +datum=WGS84 +ellps=WGS84"
++ 
++ wind$time = ISOdate(wind$year+1900, wind$month, wind$day)
++ wind$jday = as.numeric(format(wind$time, '%j'))
++ stations = 4:15
++ windsqrt = sqrt(0.5148 * wind[stations]) # knots -> m/s
++ Jday = 1:366
++ daymeans = colMeans(
 + 	sapply(split(windsqrt - colMeans(windsqrt), wind$jday), colMeans))
-> meanwind = lowess(daymeans ~ Jday, f = 0.1)$y[wind$jday]
-> velocities = apply(windsqrt, 2, function(x) { x - meanwind })
-> # match order of columns in wind to Code in wind.loc;
-> # convert to utm zone 29, to be able to do interpolation in
-> # proper Euclidian (projected) space:
-> pts = coordinates(wind.loc[match(names(wind[4:15]), wind.loc$Code),])
-> pts = SpatialPoints(pts)
-> if (require(sp, quietly = TRUE) && require(mapdata, quietly = TRUE)) {
++ meanwind = lowess(daymeans ~ Jday, f = 0.1)$y[wind$jday]
++ velocities = apply(windsqrt, 2, function(x) { x - meanwind })
++ # match order of columns in wind to Code in wind.loc;
++ # convert to utm zone 29, to be able to do interpolation in
++ # proper Euclidian (projected) space:
++ pts = coordinates(wind.loc[match(names(wind[4:15]), wind.loc$Code),])
++ pts = SpatialPoints(pts)
++ if (require(sp, quietly = TRUE) && require(mapdata, quietly = TRUE)) {
 + proj4string(pts) = "+proj=longlat +datum=WGS84 +ellps=WGS84"
 + utm29 = "+proj=utm +zone=29 +datum=WGS84 +ellps=WGS84"
 + pts = as(st_transform(st_as_sfc(pts), utm29), "Spatial")
@@ -118,14 +119,8 @@ Type 'q()' to quit R.
 + # 6:
 + stplot(as(st_as_stars(wind.ST), "STFDF"))
 + }
-Warning messages:
-1: In krigeST(sqrt(values) ~ 1, w, STF(grd, tgrd), v) :
-  The spatio-temporal variogram model does not carry the strongly recommended attribute 'temporal unit'.
- The unit 'secs' has been assumed. krigeST could not check whether the temporal distances between locations and in the variogram coincide.
-2: In krigeST(sqrt(values) ~ 1, st_as_stars(w), st_as_stars(newd),  :
-  The spatio-temporal variogram model does not carry the strongly recommended attribute 'temporal unit'.
- The unit 'secs' has been assumed. krigeST could not check whether the temporal distances between locations and in the variogram coincide.
++ }
 > 
 > proc.time()
    user  system elapsed 
-  3.822   6.386   3.006 
+  1.567   0.056   0.144 

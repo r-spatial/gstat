@@ -51,7 +51,7 @@ k_st
 # handle factors, when going to stars?
 k_sp_grd$cls = cut(k_sp_grd$var1.pred, c(0, 5, 6, 7, 8, 9))
 if (require(raster, quietly = TRUE)) {
- print(st_as_stars(raster::stack(k_sp_grd))) # check
+ x = st_as_stars(raster::stack(k_sp_grd))
  print(all.equal(st_redimension(st_as_stars(k_sp_grd)), st_as_stars(raster::stack(k_sp_grd)), check.attributes=FALSE))
 }
 

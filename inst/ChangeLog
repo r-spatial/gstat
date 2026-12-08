@@ -1,3 +1,15 @@
+2026-11-20  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
+
+	* : Merge pull request #152 from fjoudelat/fix-128-second-attempt fix issue 128, no formatting
+
+2026-11-20  FranÃ§ois Joudelat <f.joudelat@itbfr.org>
+
+	* R/variogramST.R: fix issue 128, no formatting
+
+2026-10-11  edzer <edzer.pebesma@uni-muenster.de>
+
+	* inst/ChangeLog: update
+
 2026-10-11  edzer <edzer.pebesma@uni-muenster.de>
 
 	* DESCRIPTION, NEWS.md: for #150
@@ -415,7 +427,7 @@
 2021-01-15  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 
 	* : Merge pull request #83 from rsbivand/master convert CRS(proj4string(.)) to slot(. "projstring") and same for
-	proj…
+	projâ¦
 
 2021-01-13  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 
@@ -826,11 +838,11 @@
 
 	* : Merge pull request #44 from BenGraeler/fix-issue_42 Fix issue 42
 
-2019-03-15  Benedikt Gr�ler <b.graeler@52north.org>
+2019-03-15  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/krigeST.R: typos
 
-2019-03-15  Benedikt Gr�ler <b.graeler@52north.org>
+2019-03-15  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/krigeST.R: https://github.com/edzer/gstat/issues/42 Check for
 	temporal unit in krigeST opposed to covariance function and assign
@@ -965,7 +977,7 @@
 	Pebesma <edzer.pebesma@uni-muenster.de> Date:   Thu Nov 8 22:07:36
 	2018 +0100
 
-2018-11-07  Benedikt Gr�ler <b.graeler@52north.org>
+2018-11-07  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/{circEmbed.r => circEmbed.R}: follow file ending convention ".R"
 
@@ -979,21 +991,21 @@
 	1299257 Author: Edzer Pebesma <edzer.pebesma@uni-muenster.de> Date:
 	Tue Oct 30 09:40:56 2018 +0100
 
-2018-10-30  Benedikt Gr�ler <b.graeler@52north.org>
+2018-10-30  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* : Merge pull request #1 from BenGraeler/fix.issue35 clarify use of tunit in variogramST
 
-2018-10-30  Benedikt Gr�ler <b.graeler@52north.org>
+2018-10-30  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* man/variogramST.Rd: clarify use of tunit
 
-2018-10-25  Benedikt Gr�ler <b.graeler@52north.org>
+2018-10-25  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* : commit 3003653eb3bc98f648c38af667ba39a781e12a7b Author: Benedikt
-	Gräler <b.graeler@52north.org> Date:   Wed Oct 24 00:01:05 2018
+	GrÃ¤ler <b.graeler@52north.org> Date:   Wed Oct 24 00:01:05 2018
 	+0200
 
-2018-09-18  Benedikt Gr�ler <b.graeler@52north.org>
+2018-09-18  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* README.md: Update README.md
 
@@ -1010,18 +1022,18 @@
 
 	* src/getest.c: typo
 
-2018-08-05  Benedikt Gr�ler <b.graeler@52north.org>
+2018-08-05  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* NAMESPACE, R/krige0.R, R/krigeST.R, R/stVariogramModels.R,
 	R/variogramST.R, demo/00Index, demo/a2pinST.R: - adds area2point kriging in ST for spatial regions and time
 	instances - move krigeST functions into separate file krigeST.R - move ST covaraince funstions into stVariogramModels.R - adds new demo for a2p in ST: a2pinST
 
-2018-07-31  Benedikt Gr�ler <b.graeler@52north.org>
+2018-07-31  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/turningLayers.R: spatial discretization of gridded @sp is done
 	different from SpatialPoints in tunring layers for space-time
 
-2018-07-31  Benedikt Gr�ler <b.graeler@52north.org>
+2018-07-31  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/circEmbed.r, R/krige0.R, R/stVariogramModels.R,
 	R/turningLayers.R, demo/circEmbeddingMeuse.R: adds time unit
@@ -1029,51 +1041,51 @@
 	"warning" to "message"; adds a few message informing about the time
 	unit actually used
 
-2018-07-12  Benedikt Gr�ler <b.graeler@52north.org>
+2018-07-12  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* NAMESPACE, R/turningLayers.R, demo/circEmbeddingMeuse.R: - adds conditional simulation in space and time
 
-2018-06-26  Benedikt Gr�ler <b.graeler@52north.org>
+2018-06-26  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* NAMESPACE, R/circEmbed.r, R/turningLayers.R,
 	demo/circEmbeddingMeuse.R: - adds unconditional ST simulation (circulant embedding + turning
 	bands)
 
-2018-06-05  Benedikt Gr�ler <b.graeler@52north.org>
+2018-06-05  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/circEmbed.r, R/krige0.R, R/stVariogramModels.R,
 	R/variogramST.R, demo/stkrige.R, man/variogramSurface.Rd: provide
 	covSurf* functions for all ST-vgm models; simulate on a layer of
 	spatial and temporal directions
 
-2018-05-29  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-29  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* demo/circEmbeddingMeuse.R: typo in figure title
 
-2018-05-29  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-29  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* demo/circEmbeddingMeuse.R: improve plots
 
-2018-05-29  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-29  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* demo/circEmbeddingMeuse.R: fix wrong object name in demo
 
-2018-05-29  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-29  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* demo/circEmbeddingMeuse.R: adds missing vgm definition in demo
 
-2018-05-29  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-29  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* NAMESPACE, R/circEmbed.r, demo/00Index, demo/circEmbeddingMeuse.R: 
 	adds very fast (un)conditional simulation based on circulant
 	embedding using fft; see demo circEmbeddingMeuse
 
-2018-05-26  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-26  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/circEmbed.r: initial implementation of circulant embedding for
 	gstat vgms
 
-2018-05-25  Benedikt Gr�ler <b.graeler@52north.org>
+2018-05-25  Benedikt GrÃ¤ler <b.graeler@52north.org>
 
 	* R/krige0.R, R/stVariogramModels.R, man/vgmST.Rd: fix mis-matching
 	naming of temporal units; improve code representation
@@ -1213,7 +1225,7 @@
 
 	* : Merge pull request #9 from BenGraeler/master puts unused variogram parameters into the warning ...
 
-2016-08-04  Benedikt Gr�ler <benedikt.graeler@rub.de>
+2016-08-04  Benedikt GrÃ¤ler <benedikt.graeler@rub.de>
 
 	* R/variogram.default.R: handle length(dots) > 1 in previous fix
 
