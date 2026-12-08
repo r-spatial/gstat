@@ -179,5 +179,4 @@ CRAN release: 2015-08-26
   neighbours in local kriging to avoid warning of spacetime
 - update spatio-temporal geostatitics vignettes; add R Journal draft as
   vignette (Spatio-Temporal Geostatistics using gstat)
-- add spatio-temporal PM10 interpolation
-  [movie](http://gstat.r-forge.r-project.org/STpred.md)
+- add spatio-temporal PM10 interpolation movie
