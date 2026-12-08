@@ -78,7 +78,7 @@ StVgmLag = function(formula, data, dt, pseudo, ...) {
 variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff, 
                        width = cutoff/15, boundaries=seq(0,cutoff,width),
                        progress = interactive(), pseudo = TRUE, 
-                       assumeRegular=FALSE, na.omit=FALSE, cores = 1) {
+                       assumeRegular=FALSE, na.omit=FALSE) {
 	if (missing(data))
 		data = locations
 
@@ -99,7 +99,7 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 	}
 	if(inherits(data, c("STIDF", "sftime")))
 		return(variogramST.STIDF(formula, as(data, "STIDF"), tlags, cutoff, width, 
-                             boundaries, progress, cores = cores, ...))
+                             boundaries, progress, ...))
   
 	stopifnot(is(data, "STFDF") || is(data, "STSDF"))
 	it = index(data@time)
@@ -115,22 +115,8 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 	t = twidth * tlags
 	if (progress)
 	  pb = txtProgressBar(style = 3, max = length(tlags))
-	if (cores == 1) {
-		ret = vector("list", length(tlags))
-		for (dt in seq(along.with = tlags)) {
-	  		ret[[dt]] = StVgmLag(formula, data, tlags[dt], pseudo = pseudo, 
-						  	boundaries = boundaries, ...)
-	  		ret[[dt]]$id = paste("lag", dt - 1, sep="")
-	  		if (progress)
-				setTxtProgressBar(pb, dt)
-		}
-	} else {
-		if (!requireNamespace("future", quietly = TRUE) || 
-				!requireNamespace("future.apply", quietly = TRUE))
-	  		stop("For parallelization, future and future.apply packages are required")
-
-	  	future::plan('multicore', workers = cores)
-  		ret <- split(seq(along.with = tlags), seq(along.with = tlags))
+	if (requireNamespace("future.apply", quietly = TRUE)) {
+  	ret <- split(seq(along.with = tlags), seq(along.with = tlags))
 		ret <- future.apply::future_lapply(X = ret,
 				FUN = function(x){
 					xx <- StVgmLag(formula, data, tlags[x], pseudo = pseudo, 
@@ -142,6 +128,15 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 				},
 				future.seed = NULL # silence warning
 			)
+	} else { # no future available
+    ret = vector("list", length(tlags))
+		for (dt in seq(along.with = tlags)) {
+	  		ret[[dt]] = StVgmLag(formula, data, tlags[dt], pseudo = pseudo, 
+						  	boundaries = boundaries, ...)
+	  		ret[[dt]]$id = paste("lag", dt - 1, sep="")
+	  		if (progress)
+				setTxtProgressBar(pb, dt)
+		}
 	}
 	
 	if (progress)
@@ -180,7 +175,7 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 ## very irregular data
 variogramST.STIDF <- function (formula, data, tlags, cutoff, 
                                width, boundaries, progress, 
-                               twindow, tunit, cores = 1) {
+                               twindow, tunit) {
   ll = !is.na(is.projected(data@sp)) && !is.projected(data@sp)
   
   if (missing(cutoff))
@@ -233,15 +228,12 @@ variogramST.STIDF <- function (formula, data, tlags, cutoff,
     tmpInd <- matrix(NA,nrow=length(ind),4)
     tmpInd[,1] <- ind %% nData  # row number
     tmpInd[,2] <- (ind %/% nData)+1 # col number
-    if (cores == 1){
-      tmpInd[,3] <- apply(tmpInd[,1:2,drop=FALSE], 1, function(x) spDists(data@sp[x[1]], data@sp[x[2]+x[1],]))
-    } else {
-      if(!requireNamespace("future", quietly = TRUE) || !requireNamespace("future.apply", quietly = TRUE))
-        stop("For parallelization, future and future.apply packages are required")
-      future::plan("multicore", workers = cores)
+    if (requireNamespace("future.apply", quietly = TRUE)){
       tmpInd[,3] <- future.apply::future_apply(X = tmpInd[,1:2,drop=FALSE], MARGIN = 1, 
                                  FUN = function(x) spDists(data@sp[x[1]], data@sp[x[2]+x[1],]),
                                  future.seed = NULL)
+    } else { # no future available
+      tmpInd[,3] <- apply(tmpInd[,1:2,drop=FALSE], 1, function(x) spDists(data@sp[x[1]], data@sp[x[2]+x[1],]))
     }
     tmpInd[,4] <- diffTimeMat[tmpInd[,1:2, drop=FALSE]]
     
