@@ -53,7 +53,7 @@ const V_MODEL v_models[] = { /* the variogram model catalogue: */
 	{	SPLINE,         "Spl", "Spl (spline)", fn_spline, NULL },
 	{	LEGENDRE,       "Leg", "Leg (Legendre)", fn_legendre, NULL },
 	{	MERROR,         "Err", "Err (Measurement error)", fn_nugget, da_is_zero },
-	/* the folowing two should always be the last ``valid'' one: */
+	/* the following two should always be the last ``valid'' one: */
 	{	INTERCEPT,       "Int", "Int (Intercept)", fn_intercept, da_is_zero },
 	{	NOT_SP,          NULL, NULL, NULL, NULL } /* THIS SHOULD BE LAST */
 };

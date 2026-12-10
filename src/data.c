@@ -655,7 +655,7 @@ void push_point(DATA *d, const DPOINT *p) {
 				d->list[i]->X = NULL;
 		}
 		for (i = d->n_list; i < d->n_max; i++)
-			d->list[i] = NULL; /* for savety */
+			d->list[i] = NULL; /* for safety */
 		/* rebuild qtree_root: this is avoided by setting nmax */
 		qtree_rebuild(d);
 		datagrid_rebuild(d, 0);

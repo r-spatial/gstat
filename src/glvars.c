@@ -30,7 +30,7 @@ static void init_gstat_data(int n);
 static void clean_up(void);
 
 /*
- * global variables (glvars.h, defautls.h):
+ * global variables (glvars.h, defaults.h):
  */
 int debug_level; /* debug level */
 int gl_blas;
@@ -42,11 +42,11 @@ int gl_gauss; /* gaussian quadr. block covariances ? */
 int gl_iter; /* max. n. iter for mivque estimates */
 int gl_jgraph; /* do jgraph plot in batch mode ? */
 int gl_lhs; /* apply Latin hypercube sampling to Gaussian simulations */
-int gl_longlat; /* indicates whether coordinates are longitude/latitude, or Euclidian */
+int gl_longlat; /* indicates whether coordinates are longitude/latitude, or Euclidean */
 int gl_nblockdiscr; /* block discrimination in each dimension */
 int gl_n_intervals; /* n variogram intervals */
 int gl_n_marginals; /* the n marginal distributions */
-int gl_nsim; /* number of simultanious simulations */
+int gl_nsim; /* number of simultaneous simulations */
 int gl_n_uk; /* min. # of cs points to use ok */
 int gl_numbers; /* plot numbers on variogram plot? */
 int gl_nocheck; /* do not check LMC/IC ? */
@@ -63,7 +63,7 @@ int gl_sym_ev; /* default symmetric ps.cr.v./cr.cv. ? */
 int gl_gls_residuals; /* calc. gls residuals? */
 int gl_sparse; /* use sparse covariance matrices? */
 int gl_xvalid; /* do cross validation on first variable */
-int gl_zero_est; /* est. variogram at h 0 seperately? */
+int gl_zero_est; /* est. variogram at h 0 separately? */
 double *gl_bounds; /* boundaries semivariogram intervals */
 double gl_cutoff; /* variogram cutoff */
 double gl_fit_limit; /* convergence criterion on fit */
@@ -101,7 +101,7 @@ const METHODS methods[] = { /* methods and codes */
 };
 
 /*
- * "local" database, accesible through get_* functions
+ * "local" database, accessible through get_* functions
  */
 static VARIOGRAM **vgm = NULL;
 static DATA **data = NULL;
@@ -116,7 +116,7 @@ static MODE mode = MODE_NSP; /* MODE_NSP, SIMPLE, STRATIFY or MULTIVARIABLE */
 
 int init_global_variables(void) {
 /*
- * global variables init. (glvars.h; defautls.h):
+ * global variables init. (glvars.h; defaults.h):
  */
  	method             = NSP;
 	mode               = MODE_NSP;
@@ -602,7 +602,7 @@ void check_global_variables(void) {
  * Prerequisites : none
  * Returns       : -
  * Side effects  : none
- * also check Cauchy-Schwartz unequality on cross/variograms.
+ * also check Cauchy-Schwartz inequality on cross/variograms.
  */
 	int i, j, n_merge = 0;
 	METHOD m;

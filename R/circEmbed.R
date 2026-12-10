@@ -2,7 +2,7 @@
 ## circulant embedding following: Davies, Tilman M., and David Bryant. "On
 ## circulant embedding for Gaussian random fields in R." Journal of Statistical
 ## Software 55.9 (2013): 1-21.
-## See i.e. the suplementary files at (retreived 2018-05-25): 
+## See i.e. the supplementary files at (retrieved 2018-05-25): 
 ## https://www.jstatsoft.org/index.php/jss/article/downloadSuppFile/v055i09/v55i09.R
 
 
@@ -21,7 +21,7 @@ ceExtGrid <- function(grid, ext=2) {
                grid@cells.dim*ext)
 }
 
-# only for comaprission following the above paper
+# only for comparison following the above paper
 # expand and wrap a grid on a torus + calc distances
 # input: SpatialGrid
 # output: distance matrix
@@ -78,7 +78,7 @@ ceWrapOnTorusCalcCovRow1 <- function(grid, vgmModel, ext=2) {
 # @input
 #   covMatRow1: the first row of the covariance matrix for the fft
 #   n: number of simulations
-#   cells.dim: the original dimrensions of the grid to clip from the larger embedded simulation
+#   cells.dim: the original dimensions of the grid to clip from the larger embedded simulation
 #   grid.index: grid.index of a SpatialPixels object to select the right pixels from the larger square-grid
 # @output
 #   matrix where each column holds one simulated GRF corresponding to cells.dim (and grid.index if appropriate)
@@ -106,9 +106,9 @@ ceSim <- function(covMatRow1, n=1, cells.dim, grid.index) {
     do.call(cbind, lapply(1:n, simFunGridIndex))
 }
 
-# computes the covariance matrixes and weights once, applied to series of
+# computes the covariance matrices and weights once, applied to series of
 # variables/simulations where each variable/simulation is stored in one column of
-# the multiVarMatrix copied from krige0 to avoid repeted calls to krige with
+# the multiVarMatrix copied from krige0 to avoid repeated calls to krige with
 # multiple, identical inversions of the weights matrix
 
 krigeMultiple <- function(formula, from, to, model, multiVarMatrix) {
@@ -148,7 +148,7 @@ krigeMultiple <- function(formula, from, to, model, multiVarMatrix) {
 # n:       number of desired simulations
 # ext:     extension degree of the circulant embedding, default to 2
 # @output
-# SpatialPixels or SpatailGridDataFrame with (additional) n columns holding one (un)conditional simulation each
+# SpatialPixels or SpatialGridDataFrame with (additional) n columns holding one (un)conditional simulation each
 
 krigeSimCE <- function(formula, data, newdata, model, n = 1, ext = 2) {
   stopifnot(is(model, "variogramModel"))
@@ -212,7 +212,7 @@ krigeSimCE <- function(formula, data, newdata, model, n = 1, ext = 2) {
 # Note: to avoid the smoothing effect, the irregular observation locations could also be independently simulated by e.g. their surrounding grid values
 ###
 
-## circulant embedding for ST-ocvariance functions with grids along one spatial and one temporal axis
+## circulant embedding for ST-covariance functions with grids along one spatial and one temporal axis
 
 
 # inputs: 

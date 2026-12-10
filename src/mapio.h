@@ -71,7 +71,7 @@ typedef struct gridmap {
 	char *history,        /*!< only used for CSF maps */
 		*description;     /*!< only used for some maps */
 	unsigned int rows,    /*!< number of rows in map */
-		cols,             /*!< number of colums in map */
+		cols,             /*!< number of columns in map */
 		base_size,        /*!< size of malloced area (cells), in case of blocked allocation */
 		current_row,      /*!< current row, if reading/writing is row-wise */
 		*first_time_row;  /*!< have we been at this row before? */

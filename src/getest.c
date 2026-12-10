@@ -1,5 +1,5 @@
 /*
- * getest.c: choose the predicion function at one prediction location
+ * getest.c: choose the prediction function at one prediction location
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -201,7 +201,7 @@ void get_est(DATA **data, METHOD method, DPOINT *where, double *est) {
 			if (gl_order) /* order relation violations: */
 				correct_orv(est, n_vars, gl_order); 
 			break;
-		case GSI: /* BREAK TRHOUGH: */
+		case GSI: /* BREAK THROUGH: */
 		case ISI: 
 			switch (get_mode()) {
 				case SIMPLE: /* estimates go to est[0+1],est[2+3],... */

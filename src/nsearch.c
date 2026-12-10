@@ -112,7 +112,7 @@ void logprint_queue(QUEUE *queue);
 static void init_qtree(DATA *d) {
 /*
  * Initialize the root of the search tree:
- * Since this is called from qtree_quick_select(), we know allready
+ * Since this is called from qtree_quick_select(), we know already
  * quite a lot. This helps choosing sensible values for the 
  * top level bbox origin and size.
  */
@@ -299,7 +299,7 @@ void qtree_free(QTREE_NODE *node) {
  * If a push or search fails, you might want to consider getting rid of 
  * whole tree and default to exhaustive search. (SJ)
  * [If you ever get so far, exhaustive search will take
- * a nearly infinite amount of time. Instead, tweek gl_split. --EJP]
+ * a nearly infinite amount of time. Instead, tweak gl_split. --EJP]
  */
 	int i;
 
@@ -454,7 +454,7 @@ static int in_bbox(const DPOINT *where, BBOX bbox) {
 
 /*
  * pb_norm2_?D() functions: 
- * calculate shortest (squared) euclidian distance from a point to a BBOX,
+ * calculate shortest (squared) euclidean distance from a point to a BBOX,
  * for ? being 1, 2 or 3 dimensions
  */
 double pb_norm_1D(const DPOINT *where, BBOX bbox) {

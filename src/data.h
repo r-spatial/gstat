@@ -39,7 +39,7 @@ typedef struct {
 typedef struct { 		/* structure to hold one point value: */
 	double x, y, z, 	/* x, y and z coordinate */
 		variance, 		/* the attribute's variance */
-		attr; 			/* attribut value (data value) */
+		attr; 			/* attribute value (data value) */
 	union {
 		float dist2;	/* squared distance to estimate point */
 		float weight;	/* weight in block discretization */
@@ -149,7 +149,7 @@ typedef struct {
 		oct_max,		/* max # pts for each octant; 0: use no octant search */
 		oct_filled, /* RETURN VALUE? number of non-empty octants in selection */
 		square;     /* use square search neighbourhood, default circular */
-	double sel_rad;		/* radius for neighbourhhood selection */
+	double sel_rad;		/* radius for neighbourhood selection */
 }SEARCH_CRITERIA;
 
 typedef struct {		/* structure that holds data info and lists */
@@ -208,7 +208,7 @@ typedef struct {		/* structure that holds data info and lists */
         filetype;       
 			/*KS added what idrisi file type 0=ascii,1=binary 1/18/99*/
 	enum { U_UNKNOWN, U_ISDIST, U_ISWEIGHT, U_ISSTRATUM } what_is_u;
-	double sel_rad,		/* radius for neighbourhhood selection */
+	double sel_rad,		/* radius for neighbourhood selection */
 		Icutoff,		/* cutoff value for indicator variable: */
 						/* colnvalue = ("real value" <= Icutoff) */
 		minX, maxX, minY, maxY, minZ, maxZ, /* min/max of coordinates */

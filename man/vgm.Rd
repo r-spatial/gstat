@@ -27,7 +27,7 @@ Calling vgm() without a model argument returns a data.frame with available model
 \item{kappa}{ smoothness parameter for the Matern class of variogram 
 models }
 \item{nugget}{ nugget component of the variogram (this basically adds a nugget
-compontent to the model); if missing, nugget component is omitted }
+component to the model); if missing, nugget component is omitted }
 \item{add.to}{ the variogram model to which we want to add a component (structure) }
 \item{anis}{ anisotropy parameters: see notes below }
 \item{x}{ a variogram model to print or plot}
@@ -47,7 +47,7 @@ where Z=Y+e, and Err is the variance of e}
 If a single model is passed, an object of class \code{variogramModel}
 extending \code{data.frame}.
 
-In case a vector ofmodels is passed, an object of class
+In case a vector of models is passed, an object of class
 \code{variogramModelList} which is a list of \code{variogramModel}
 objects.
 
@@ -100,7 +100,7 @@ it is reported that this code has a bug. Quoting from this
 site: ``The third angle in all GSLIB programs operates in the opposite
 direction than specified in the GSLIB book.  Explanation - The books
 says (pp27) the angle is measured clockwise when looking toward
-the origin (from the postive principal direction), but it should be
+the origin (from the positive principal direction), but it should be
 counter-clockwise. This is a documentation error. Although rarely used,
 the correct specification of the third angle is critical if used.''
 

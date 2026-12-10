@@ -15,7 +15,7 @@ vgmAreaST(x, y = x, model, ndiscrSpace = 16, verbose = FALSE, covariance = TRUE)
   \item{model}{spatio-temporal variogram model for point support}
   \item{ndiscrSpace}{number of discretisation in space}
   \item{verbose}{Boolean: default to FALSE, set to TRUE for debugging}
-  \item{covariance}{Boolean: whether the covariance shall be evaluated, currently disfunction and set to TRUE}
+  \item{covariance}{Boolean: whether the covariance shall be evaluated, currently non-functional and set to TRUE}
 }
 \value{The covariance between 'x'  and 'y'.}
 \author{Benedikt Graeler}

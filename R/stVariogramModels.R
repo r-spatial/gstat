@@ -1,4 +1,4 @@
-# constructiong spatio-temporal variogram models
+# constructing spatio-temporal variogram models
 vgmST <- function(stModel, ..., space, time, joint, sill, k, nugget, stAni, 
                   temporalUnit) {
   stopifnot(is.character(stModel) && length(stModel)==1)
@@ -107,7 +107,7 @@ covSeparable <- function(x, y, model, separate) {
   
   # separate makes only sense if both of x and y inherit STF
   if (separate)
-    stop("An efficient inversion by separating the covarinace model is only possible if both of \"x\" and \"y\" inherit \"STF\"")
+    stop("An efficient inversion by separating the covariance model is only possible if both of \"x\" and \"y\" inherit \"STF\"")
   
   # the STI case
   if (inherits(x, c("STI", "sftime")) || inherits(y, c("STI", "sftime"))) {

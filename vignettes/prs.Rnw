@@ -107,7 +107,7 @@ of \code{gamv}, the following file was used:
 START OF PARAMETERS:
 ../data/cluster.dat               \\file with data
 1   2   0                         \\   columns for X, Y, Z coordinates
-1   3                             \\   number of varables,column numbers
+1   3                             \\   number of variables,column numbers
 -1.0e21     1.0e21                \\   trimming limits
 gamv.out                          \\file for variogram output
 10                                \\number of lags

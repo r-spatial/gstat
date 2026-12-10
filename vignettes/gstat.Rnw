@@ -44,7 +44,7 @@ including
 \begin{itemize}
 \item variogram modelling, residual variogram modelling, and cross variogram
 modelling using fitting of parametric models to sample variograms
-\item geometric anisotropy specfied for each partial variogram model
+\item geometric anisotropy specified for each partial variogram model
 \item restricted maximum likelihood fitting of partial sills 
 \item variogram and cross variogram maps
 \item simple, ordinary, universal and external drift (co)kriging
@@ -230,7 +230,7 @@ $(Z(s)-Z(s+h))^2=(Z(s+h)-Z(s))^2$.
 
 The first plot gives the variogram in the zero direction, which is
 North; 90 degrees is East. By default, point pairs are assigned to the
-directional variorgram panel with their nearest direction, so North
+directional variogram panel with their nearest direction, so North
 contains everything between -22.5 and 22.5 degrees (North-West to
 North-East). After classifying by direction, point pairs are binned by
 separation distance class, as is done in the usual omnidirectional case.
@@ -269,7 +269,7 @@ Another means of looking at directional dependence in semivariograms
 is obtained by looking at variogram maps. Instead of classifying
 point pairs $Z(s)$ and $Z(s+h)$ by direction and distance class {\em
 separately}, we can classify them {\em jointly}. If $h=\{x,y\}$ be the
-two-dimentional coordinates of the separation vector, in the variogram
+two-dimensional coordinates of the separation vector, in the variogram
 map the semivariance contribution of each point pair $(Z(s)-Z(s+h))^2$
 is attributed to the grid cell in which $h$ lies. The map is centered
 around $(0,0)$, as $h$ is geographical distance rather than geographical

@@ -67,7 +67,7 @@ to fit a spatio-temporal variogram model to a spatio-temporal sample variogram:
 \code{\link{fit.StVariogram}}
 }
 \examples{
-# The following spatio-temporal variogram has been calcualted through
+# The following spatio-temporal variogram has been calculated through
 # vv = variogram(PM10~1, r5to10, width=20, cutoff = 200, tlags=0:5)
 # in the vignette "st".
 

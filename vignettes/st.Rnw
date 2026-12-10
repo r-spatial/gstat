@@ -337,7 +337,7 @@ print(plot(vv, list(sepVgm, metricVgm)))
 @
 \end{center}
 \caption{Sample variogram map (left), fitted separable model (middle)
-and fittted metric model (right).}
+and fitted metric model (right).}
 \label{fig:sm}
 \end{figure}
 A wireframe (3D) plot of sample variogram and fitted variogram models can be obtained e.g. by

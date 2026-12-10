@@ -23,12 +23,12 @@ y-coordinate, and z-coordinate in its columns }
 \item{asp}{ aspect ratio for the x and y axes }
 \item{...}{ arguments, passed to image.default }
 \item{xyz}{data frame (same as \code{x})}
-\item{tolerance}{ maximum allowed deviation for coordinats from being
+\item{tolerance}{ maximum allowed deviation for coordinates from being
 exactly on a regularly spaced grid }
 }
 \value{
 \link{image.data.frame} plots an image from gridded data, organized
-in arbritrary order, in a data frame. It uses \link{xyz2img} and
+in arbitrary order, in a data frame. It uses \link{xyz2img} and
 \link{image.default} for this. In the S-Plus version, \link{xyz2img}
 tries to make an image object with a size such that it will plot with
 an equal aspect ratio; for the R version, image.data.frame uses the
@@ -52,7 +52,7 @@ cell shapes (e.g., square for a square grid) without altering the size of
 the plotting region, but this function tries hard to do so by extending
 the image to plot in either x- or y-direction.  The larger the grid, the
 better the approximation. Geographically correct images can be obtained
-by modifiying \code{par("pin")}. Read the examples, image a 2 x 2 grid,
+by modifying \code{par("pin")}. Read the examples, image a 2 x 2 grid,
 and play with \code{par("pin")} if you want to learn more about this.
 }
 \author{ Edzer Pebesma }

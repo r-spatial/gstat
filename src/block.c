@@ -55,7 +55,7 @@ DATA *block_discr(DATA *d, const DPOINT *block, const DPOINT *where) {
 	int i, k, l, m, ndim;
 	int ndiscr = 0, restart = 0;
 /*
- * if restart != 0, block descretizations are re-calculated.
+ * if restart != 0, block discretizations are re-calculated.
  */
 
 /* 
@@ -90,7 +90,7 @@ DATA *block_discr(DATA *d, const DPOINT *block, const DPOINT *where) {
 	}
 
 /* 
- * calculate the neccesary number of block discrimination points: 
+ * calculate the necessary number of block discrimination points: 
  */
 	ndim = 0; 
 	ndiscr = 1;
@@ -113,7 +113,7 @@ DATA *block_discr(DATA *d, const DPOINT *block, const DPOINT *where) {
 		max = ndiscr;
 	}
 /*
- * (re)allocate the memory neccesary: 
+ * (re)allocate the memory necessary: 
  */
 	if (d == NULL) { /* allocate ndiscr: */
 		d = (DATA *) emalloc (sizeof(DATA));

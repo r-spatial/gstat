@@ -24,7 +24,7 @@ enum Gstat_errno {
 };
 
 #define MAX_ERRNO 19
-void message(char *fmt, ...);  /* message() calls always preceed ErrMsg() */
+void message(char *fmt, ...);  /* message() calls always precede ErrMsg() */
 #define ErrMsg(a,b) gstat_error(__FILE__,__LINE__,a,b)
 void gstat_error(char *fname, int line, enum Gstat_errno err_nr, const char *msg);
 

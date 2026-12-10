@@ -483,7 +483,7 @@ static void fill_est(DATA **d, VEC *blup, MAT *MSPE, int n_vars, double *est)
 		}
 		n_filled = j;
 	}
-	for (i = 0; i < n_filled; i++) { /* only adress non-empty variables */
+	for (i = 0; i < n_filled; i++) { /* only address non-empty variables */
 		est[2 * v->ive[i]] = blup->ve[v->ive[i]];
 		est[2 * v->ive[i] + 1] = ME(MSPE, v->ive[i], v->ive[i]);
 		for (j = 0; j < i; j++)

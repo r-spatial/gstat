@@ -36,7 +36,7 @@ function (data, gstat.object, X, ids = names(gstat.object$data))
 	pr.idx = match(names.pr, names(data))
 	cov.idx = match(names.cov, names(data))
 	if (any(is.na(pr.idx)) || any(is.na(cov.idx)))
-		stop("colunn names in data not matched")
+		stop("column names in data not matched")
 
 	res = data.frame(t(apply(as.data.frame(data)[names(data)], 1, 
 		contr.fun, n = n, pr.idx = pr.idx, cov.idx = cov.idx,

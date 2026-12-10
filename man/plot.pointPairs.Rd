@@ -30,14 +30,14 @@ will be used as plotting symbol (pch) }
 }
 \value{
 plots the data locations, with lines connecting the point pairs identified
-(and refered to by indices in) x
+(and referred to by indices in) x
 }
 \author{ Edzer Pebesma }
 \seealso{
 \link{plot.variogramCloud}
 }
 \examples{
-### The following requires interaction, and is therefore outcommented
+### The following requires interaction, and is therefore commented out
 #data(meuse)
 #coordinates(meuse) = ~x+y
 #vgm1 <- variogram(log(zinc)~1, meuse, cloud = TRUE)

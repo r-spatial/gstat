@@ -51,7 +51,7 @@ should match the number of spatial dimensions spanned by the data (1
 \link{variogram.default} (ignored)}
 \item{X}{ (optional) list with for each variable the matrix with
 regressors/covariates; the number of rows should match that of the
-correspoding element in y, the number of columns equals the number of
+corresponding element in y, the number of columns equals the number of
 regressors (including intercept) }
 \item{cutoff}{ spatial separation distance up to which point pairs
 are included in semivariance estimates; as a default, the
@@ -99,7 +99,7 @@ sp. Alternatively, a map can be passed, of class SpatialDataFrameGrid
 \item{g}{ NULL or object of class gstat; may be used to pass settable
 parameters and/or variograms; see example }
 \item{projected}{logical; if FALSE, data are assumed to be unprojected,
-meaning decimal longitude/latitude. For projected data, Euclidian
+meaning decimal longitude/latitude. For projected data, Euclidean
 distances are computed, for unprojected great circle distances
 (km). In \code{variogram.formula} or \code{variogram.gstat}, for data
 deriving from class Spatial, projection is detected automatically using

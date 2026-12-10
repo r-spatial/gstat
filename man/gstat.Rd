@@ -89,9 +89,9 @@ gstat(g, id, formula, locations, data, model = NULL, beta,
   \code{c("id1", 1,"id2", 2)}. This merges the first parameter 
   for variable \code{id1} to the second of variable \code{id2}.}
   \item{degree}{order of trend surface in the location, between 0 and 3}
-  \item{vdist}{logical; if TRUE, instead of Euclidian distance 
+  \item{vdist}{logical; if TRUE, instead of Euclidean distance 
   variogram distance is used for selecting the nmax nearest neighbours,
-  after observations within distance maxdist (Euclidian/geographic) have been 
+  after observations within distance maxdist (Euclidean/geographic) have been 
   pre-selected }
   \item{lambda}{test feature; doesn't do anything (yet)}
   \item{...}{ arguments that are passed to the printing of variogram

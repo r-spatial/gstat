@@ -15,7 +15,7 @@ VgmAverage = function(ret, boundaries) {
 	ret = lapply(ret, VgmFillNA, 
 			boundaries = c(0, 1e-6 * boundaries[2], boundaries[-1]))
 	# weighted average:
-  # sum np, weighted sum of gamma and dist devided by summed np
+  # sum np, weighted sum of gamma and dist divided by summed np
 	np = apply(do.call(cbind, lapply(ret, function(x) x$np)), 1, sum,
 	           na.rm = TRUE)
 	gamma = apply(do.call(cbind, lapply(ret, function(x) x$gamma*x$np)), 1, sum,
@@ -207,7 +207,7 @@ variogramST.STIDF <- function (formula, data, tlags, cutoff,
     
   nData <- nrow(data)
   
-  # re-using the order propertie of the time slot to only store the next "twindow" distances
+  # re-using the order property of the time slot to only store the next "twindow" distances
   numTime <- as.numeric(index(data))
   diffTimeMat <- matrix(NA, nData, twindow)
   

@@ -17,7 +17,7 @@ regressors; in case of absence of regressors, use e.g. \code{z~1}}
 \item{data}{object of class Spatial}
 \item{model}{variogram model to be fitted, output of \code{vgm}}
 \item{maxiter}{maximum number of iterations}
-\item{eps}{ convergence criterium }
+\item{eps}{ convergence criterion }
 \item{trace}{ logical; if TRUE, prints parameter trace}
 \item{ignoreInitial}{ logical; 
 if FALSE, initial parameter are taken from model; 

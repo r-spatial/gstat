@@ -133,7 +133,7 @@ static void simulate_mvn(const double *est, VEC *result, const int *is_datum) {
 static void simulate_uniform(double *est, VEC *result, int orc) {
 /*
  * depending on gl_is_pdf, assume indicative (1) or cumulative (0)
- * densitiy function in est;
+ * density function in est;
  * sum of all estimates should equal about 1, which is not
  * the case when cumulative, when last estimate should be
  * close to 1.

@@ -9,7 +9,7 @@ extern int debug_level;
 #define DB_HELP  (-1) /* print debug help */
 #define DB_SILENT (0)
 #define DB_NORMAL (1UL << 0)
-#define DB_DUMP   (1UL << 1) /* dump global variabels */
+#define DB_DUMP   (1UL << 1) /* dump global variables */
 #define DB_FIT    (1UL << 2) /* fit diagnostics */
 #define DB_DATA   (1UL << 3) /* drop data */
 #define DB_SEL    (1UL << 4) /* drop selection */

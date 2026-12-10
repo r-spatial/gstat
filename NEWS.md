@@ -103,7 +103,7 @@
 #  version 1.0-26
   
 * use ordered spatial index when selecting nearest strongest correlated neighbours in local kriging to avoid warning of spacetime
-* update spatio-temporal geostatitics vignettes; add R Journal draft as vignette (Spatio-Temporal Geostatistics using gstat)
+* update spatio-temporal geostatistics vignettes; add R Journal draft as vignette (Spatio-Temporal Geostatistics using gstat)
 * add spatio-temporal PM10 interpolation movie
 
 #  version before 1.0-26

@@ -142,7 +142,7 @@ static int reml(VEC *Y, MAT *X, MAT **Vk, int n_k, int max_iter,
 			printlog("teta_%d [", n_iter);
 			for (i = 0; i < teta->dim; i++)
 				printlog(" %g", teta->ve[i]);
-			printlog("] -(log.likelyhood): %g\n",
+			printlog("] -(log.likelihood): %g\n",
 				calc_ll(Vw, X, Y, n_k));
 		}
 		v_sub(teta, dteta, dteta); /* dteta = teta_prev - teta_curr */
@@ -166,7 +166,7 @@ static int reml(VEC *Y, MAT *X, MAT **Vk, int n_k, int max_iter,
 		sm_mlt(2.0, Tr_m, Tr_m); /* Var(YAY)=2tr(AVAV) */
 		printlog("Lower bound of parameter covariance matrix:\n");
 		m_logoutput(Tr_m);
-		printlog("# Negative log-likelyhood: %g\n", calc_ll(Vw, X, Y, n_k));
+		printlog("# Negative log-likelihood: %g\n", calc_ll(Vw, X, Y, n_k));
 	}
 	m_free(Vw);
 	m_free(VinvIminAw);
@@ -253,7 +253,7 @@ static void calc_rhs_Tr_m(int n_models, MAT **Vk,MAT *VinvIminAw,
 
 static double calc_ll(MAT *Vw, MAT *X, VEC *y, int n) {
 /*
- * calculate negative log-likelyhood
+ * calculate negative log-likelihood
  */
 	static MAT *M1 = MNULL;
 	static VEC *res = VNULL, *tmp = VNULL;

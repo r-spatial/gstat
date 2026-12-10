@@ -14,7 +14,7 @@ vgmArea(x, y = x, vgm, ndiscr = 16, verbose = FALSE, covariance = TRUE)
 \item{verbose}{ give progress bar }
 \item{covariance}{ logical; compute covariances, rather than semivariances? }
 }
-\value{ semivariance or covariance matrix of dimension \code{length(x)} x \code{lenght(y)}}
+\value{ semivariance or covariance matrix of dimension \code{length(x)} x \code{length(y)}}
 
 \author{ Edzer Pebesma }
 

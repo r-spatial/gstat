@@ -69,7 +69,7 @@ sumMetricModel <- vgmST("sumMetric",
                         stAni=77.7)
                        
 # simplified sumMetric model, only a overall nugget is fitted. The spatial, 
-# temporal and jont nuggets are set to 0.
+# temporal and joint nuggets are set to 0.
 simpleSumMetricModel <- vgmST("simpleSumMetric",
                               space=vgm(20,"Lin", 150, 0),
                               time =vgm(20,"Lin", 10,  0),

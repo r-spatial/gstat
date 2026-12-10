@@ -40,7 +40,7 @@
 #              nrow=20, ncol=16), asp=1, ylab="time", xlab="space")
 # 
 # # simplified sumMetric model, only a overall nugget is fitted. The spatial, 
-# # temporal and jont nuggets are set to 0.
+# # temporal and joint nuggets are set to 0.
 # simpleSumMetricModel <- vgmST("simpleSumMetric",
 #                               space=vgm(20,"Lin", 150, 0),
 #                               time =vgm(20,"Lin", 10,  0),
@@ -67,16 +67,16 @@
 ## turning bands:
 # for cov-functions valid in 3-dim 
 
-# adjust the covariance matrix (Schlahter, Chap. 2, eq 2.25)
+# adjust the covariance matrix (Schlather, Chap. 2, eq 2.25)
 # simulate several layers (up-right hyper-planes in the 3D+T-cube) with random directions on a unit hemi-sphere
 # orthogonally project target points onto rndm lyrs and average the values for all rndm lyrs
 
 # -> one simulation of a 3d+T Gaussian random field, for 2D use a hyperplane in 3D
 
-# the tunring bands operator (numerical, 3-dimensional case)
+# the turning bands operator (numerical, 3-dimensional case)
 # @input:
 #  model target covariance function 
-#  dist_grid: data.frame wtih columns spacelag and timelag for which the covariances are calculated
+#  dist_grid: data.frame with columns spacelag and timelag for which the covariances are calculated
 #
 # @value: data.frame with columns spacelag, timelag and gamma where the latter contains the covariances for the 1-dim spatial and temporal layers
 
@@ -84,7 +84,7 @@
 # dist_grid <- as.data.frame(cbind("spacelag" = rep(1:150*1., each=4),
 #                                  "timelag" = rep(1:4, 150)))
 
-# CAVE: distgrid must ahve the correct spatial and temporal metrics
+# CAVE: distgrid must have the correct spatial and temporal metrics
 
 tbOperator <- function(model, dist_grid) {
   r <- dist_grid$spacelag
@@ -150,9 +150,9 @@ randomDirections <- function(n) {
 # 
 # plot(simTs[500,])
 
-# computes the covariance matrixes and weights once, applied to series of
+# computes the covariance matrices and weights once, applied to series of
 # variables/simulations where each variable/simulation is stored in one column of
-# the multiVarMatrix copied from krigeST to avoid repeted calls to krige with
+# the multiVarMatrix copied from krigeST to avoid repeated calls to krige with
 # multiple, identical inversions of the weights matrix
 
 # TODO: add functionality for temporal sandwich-wise processing: i.e. use the 
@@ -190,7 +190,7 @@ krigeSTMultiple <- function(formula, from, to, modelList, multiVarMatrix, nmaxTi
 
 
 
-# unconcitional
+# unconditional
 ## STFDF
 # library(sp)
 # library(spacetime)

@@ -41,7 +41,7 @@ gstat.load.merge <- function(obj) {
 		obj$merge = list(c(obj$merge[1], 1, obj$merge[2], 1))
 
 	if (!is.list(obj$merge))
-		stop("merge argument should be list or character vector of lenght 2")
+		stop("merge argument should be list or character vector of length 2")
 
 	ret = NULL
 	for (i in 1:length(obj$merge)) {
@@ -55,7 +55,7 @@ gstat.load.merge <- function(obj) {
 				stop("merge: parameters should be positive integers")
 			ret = .Call(gstat_set_merge, id[1], col[1], id[2], col[2])
 		} else stop(
-			"list elements of merge should be lenght 4 character vectors")
+			"list elements of merge should be length 4 character vectors")
 	}
 	ret
 }

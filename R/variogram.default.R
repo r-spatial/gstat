@@ -104,7 +104,7 @@ function(object, locations, X, cutoff, width = cutoff/15.0, alpha = 0,
             for (a in alpha) {
                 for (b in beta) {
                   direction = as.numeric(c(a, b, tol.hor, tol.ver))
-				  # boundaries nees to be passed into the c code only ONCE:
+				  # boundaries needs to be passed into the c code only ONCE:
 				  if (is.null(bnd))
 				  	bnd = boundaries 
 				  else # NOT the first time we're here, so...

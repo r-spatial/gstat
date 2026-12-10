@@ -91,7 +91,7 @@ static int select_qtree(DATA *d, DPOINT *where)
 
 int select_at(DATA *d, DPOINT *where) {
 /*
- * fill the array d->sel appropriatly given x,y,z,d->sel_min,d->sel_max
+ * fill the array d->sel appropriately given x,y,z,d->sel_min,d->sel_max
  * and d->sel_rad: possibly by corresponding semivariance value
  * first select all points within a distance d->sel_rad from where
  * then select at max the d->sel_max nearest and return no selection
@@ -119,7 +119,7 @@ int select_at(DATA *d, DPOINT *where) {
  *
  */
 
-	if (d->vdist) { /* use variogram distance as sort criterium */
+	if (d->vdist) { /* use variogram distance as sort criterion */
 		int i;
 		for (i = 0; i < d->n_sel; i++)
 			d->sel[i]->u.dist2 = get_semivariance(get_vgm(LTI(d->id,d->id)),
@@ -155,7 +155,7 @@ int select_at(DATA *d, DPOINT *where) {
 static int octant_select(DATA *d, DPOINT *where) {
 /*
  * selects the d->oct_max nearest points per octant/quadrant/secant,
- * using euclidian or variogram distance
+ * using euclidean or variogram distance
  */
 	int i, j, noct = 1, n, start = 0, end = 0, n_notempty = 0;
 	DPOINT **sel, *tmp;
@@ -204,7 +204,7 @@ static int octant_select(DATA *d, DPOINT *where) {
 
 static int which_octant(DPOINT *where, DPOINT *p, int mode) {
 /*
- * it's pretty hard to get this right for perfectly alligned 3D data:
+ * it's pretty hard to get this right for perfectly aligned 3D data:
  * in case of omax=1 and only one point at exactly equal distances
  * in each of the 6 directions, not all 6 are taken.
  * For 2D (omax=1, 4 points) this works, however.
