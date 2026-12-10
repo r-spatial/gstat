@@ -44,13 +44,13 @@ xyz2img(xyz, zcol = 3, xcol = 1, ycol = 2, tolerance = 10 * .Machine$double.eps)
 
 - tolerance:
 
-  maximum allowed deviation for coordinats from being exactly on a
+  maximum allowed deviation for coordinates from being exactly on a
   regularly spaced grid
 
 ## Value
 
 image.data.frame plots an image from gridded data, organized in
-arbritrary order, in a data frame. It uses xyz2img and
+arbitrary order, in a data frame. It uses xyz2img and
 [image.default](https://rdrr.io/r/graphics/image.html) for this. In the
 S-Plus version, xyz2img tries to make an image object with a size such
 that it will plot with an equal aspect ratio; for the R version,
@@ -74,7 +74,7 @@ cell shapes (e.g., square for a square grid) without altering the size
 of the plotting region, but this function tries hard to do so by
 extending the image to plot in either x- or y-direction. The larger the
 grid, the better the approximation. Geographically correct images can be
-obtained by modifiying `par("pin")`. Read the examples, image a 2 x 2
+obtained by modifying `par("pin")`. Read the examples, image a 2 x 2
 grid, and play with `par("pin")` if you want to learn more about this.
 
 ## Author

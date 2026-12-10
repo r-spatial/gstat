@@ -151,9 +151,9 @@ print(x, ...)
 
 - vdist:
 
-  logical; if TRUE, instead of Euclidian distance variogram distance is
+  logical; if TRUE, instead of Euclidean distance variogram distance is
   used for selecting the nmax nearest neighbours, after observations
-  within distance maxdist (Euclidian/geographic) have been pre-selected
+  within distance maxdist (Euclidean/geographic) have been pre-selected
 
 - lambda:
 

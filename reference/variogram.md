@@ -64,7 +64,7 @@ print(x, ...)
 
   (optional) list with for each variable the matrix with
   regressors/covariates; the number of rows should match that of the
-  correspoding element in y, the number of columns equals the number of
+  corresponding element in y, the number of columns equals the number of
   regressors (including intercept)
 
 - cutoff:
@@ -169,7 +169,7 @@ optional a vector of directions
 - projected:
 
   logical; if FALSE, data are assumed to be unprojected, meaning decimal
-  longitude/latitude. For projected data, Euclidian distances are
+  longitude/latitude. For projected data, Euclidean distances are
   computed, for unprojected great circle distances (km). In
   `variogram.formula` or `variogram.gstat`, for data deriving from class
   Spatial, projection is detected automatically using `is.projected`

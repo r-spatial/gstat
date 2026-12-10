@@ -119,7 +119,7 @@ Spatio-Temporal Systems.
 ## Note
 
 This data set comes with the following message: “Be aware that the
-dataset is 532494 bytes long (thats over half a Megabyte). Please be
+dataset is 532494 bytes long (that's over half a Megabyte). Please be
 sure you want the data before you request it.”
 
 The data were obtained on Oct 12, 2008, from:

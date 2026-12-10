@@ -74,14 +74,14 @@ y-coordinate, and z-coordinate in its columns</p></dd>
 <dd><p>data frame (same as <code>x</code>)</p></dd>
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
-<dd><p>maximum allowed deviation for coordinats from being
+<dd><p>maximum allowed deviation for coordinates from being
 exactly on a regularly spaced grid</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>image.data.frame plots an image from gridded data, organized
-in arbritrary order, in a data frame. It uses xyz2img and
+in arbitrary order, in a data frame. It uses xyz2img and
 <a href="https://rdrr.io/r/graphics/image.html" class="external-link">image.default</a> for this. In the S-Plus version, xyz2img
 tries to make an image object with a size such that it will plot with
 an equal aspect ratio; for the R version, image.data.frame uses the
@@ -104,7 +104,7 @@ cell shapes (e.g., square for a square grid) without altering the size of
 the plotting region, but this function tries hard to do so by extending
 the image to plot in either x- or y-direction.  The larger the grid, the
 better the approximation. Geographically correct images can be obtained
-by modifiying <code>par("pin")</code>. Read the examples, image a 2 x 2 grid,
+by modifying <code>par("pin")</code>. Read the examples, image a 2 x 2 grid,
 and play with <code>par("pin")</code> if you want to learn more about this.</p>
     </div>
     <div class="section level2">

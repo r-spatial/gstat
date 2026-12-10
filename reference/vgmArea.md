@@ -44,7 +44,7 @@ vgmArea(x, y = x, vgm, ndiscr = 16, verbose = FALSE, covariance = TRUE)
 
 ## Value
 
-semivariance or covariance matrix of dimension `length(x)` x `lenght(y)`
+semivariance or covariance matrix of dimension `length(x)` x `length(y)`
 
 ## Author
 

@@ -33,7 +33,7 @@ fit.variogram.gls(formula, data, model, maxiter = 30,
 
 - eps:
 
-  convergence criterium
+  convergence criterion
 
 - trace:
 

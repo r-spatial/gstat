@@ -2,6 +2,8 @@
 
 ## version 2.1-7
 
+CRAN release: 2026-12-08
+
 - fixes backwards compatibility of prodSum model;
   [\#150](https://github.com/r-spatial/gstat/issues/150)
 
@@ -177,6 +179,6 @@ CRAN release: 2015-08-26
 
 - use ordered spatial index when selecting nearest strongest correlated
   neighbours in local kriging to avoid warning of spacetime
-- update spatio-temporal geostatitics vignettes; add R Journal draft as
+- update spatio-temporal geostatistics vignettes; add R Journal draft as
   vignette (Spatio-Temporal Geostatistics using gstat)
 - add spatio-temporal PM10 interpolation movie

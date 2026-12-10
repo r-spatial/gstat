@@ -34,7 +34,7 @@ vgmAreaST(x, y = x, model, ndiscrSpace = 16, verbose = FALSE, covariance = TRUE)
 - covariance:
 
   Boolean: whether the covariance shall be evaluated, currently
-  disfunction and set to TRUE
+  non-functional and set to TRUE
 
 ## Value
 

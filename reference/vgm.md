@@ -40,7 +40,7 @@ as.vgm.variomodel(m)
 - nugget:
 
   nugget component of the variogram (this basically adds a nugget
-  compontent to the model); if missing, nugget component is omitted
+  component to the model); if missing, nugget component is omitted
 
 - add.to:
 
@@ -89,7 +89,7 @@ as.vgm.variomodel(m)
 If a single model is passed, an object of class `variogramModel`
 extending `data.frame`.
 
-In case a vector ofmodels is passed, an object of class
+In case a vector of models is passed, an object of class
 `variogramModelList` which is a list of `variogramModel` objects.
 
 When called without a model argument, a data.frame with available models
@@ -149,7 +149,7 @@ reported that this code has a bug. Quoting from this site: “The third
 angle in all GSLIB programs operates in the opposite direction than
 specified in the GSLIB book. Explanation - The books says (pp27) the
 angle is measured clockwise when looking toward the origin (from the
-postive principal direction), but it should be counter-clockwise. This
+positive principal direction), but it should be counter-clockwise. This
 is a documentation error. Although rarely used, the correct
 specification of the third angle is critical if used.”
 

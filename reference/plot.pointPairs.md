@@ -61,7 +61,7 @@ ylab = "y coordinate", col.line = 2, line.pch = 0, main = "selected point pairs"
 ## Value
 
 plots the data locations, with lines connecting the point pairs
-identified (and refered to by indices in) x
+identified (and referred to by indices in) x
 
 ## Author
 
@@ -74,7 +74,7 @@ Edzer Pebesma
 ## Examples
 
 ``` r
-### The following requires interaction, and is therefore outcommented
+### The following requires interaction, and is therefore commented out
 #data(meuse)
 #coordinates(meuse) = ~x+y
 #vgm1 <- variogram(log(zinc)~1, meuse, cloud = TRUE)

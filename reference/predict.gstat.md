@@ -128,7 +128,7 @@ see the reference below.
 For sequential Gaussian or indicator simulations, a random path through
 the simulation locations is taken, which is usually done for sequential
 simulations. The reason for this is that the local approximation of the
-conditional distribution, using only the `nmax` neareast observed (or
+conditional distribution, using only the `nmax` nearest observed (or
 simulated) values may cause spurious correlations when a regular path
 would be followed. Following a single path through the locations, gstat
 reuses the expensive results (neighbourhood selection and solution to
@@ -157,7 +157,7 @@ does not have to duplicate the remaining n \* 8 bytes when the
 coordinates are added as columns, and when the resulting matrix is
 coerced to a `data.frame`.
 
-Useful values for `debug.level`: 0: suppres any output except warning
+Useful values for `debug.level`: 0: suppress any output except warning
 and error messages; 1: normal output (default): short data report,
 program action and mode, program progress in %, total execution time; 2:
 print the value of all global variables, all files read and written, and
