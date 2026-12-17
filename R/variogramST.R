@@ -78,7 +78,7 @@ StVgmLag = function(formula, data, dt, pseudo, ...) {
 variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff, 
                        width = cutoff/15, boundaries=seq(0,cutoff,width),
                        progress = interactive(), pseudo = TRUE, 
-                       assumeRegular=FALSE, na.omit=FALSE) {
+                       assumeRegular=FALSE, na.omit=FALSE, cores=NULL) {
 	if (missing(data))
 		data = locations
 
@@ -97,6 +97,10 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 		data$resid = residuals(lm(formula, data, na.action = na.exclude))
 		formula = resid ~ 1
 	}
+
+  if (!missing(cores))
+    warning('please use future::plan instead of deprecated argument cores')
+
 	if(inherits(data, c("STIDF", "sftime")))
 		return(variogramST.STIDF(formula, as(data, "STIDF"), tlags, cutoff, width, 
                              boundaries, progress, ...))
@@ -115,6 +119,7 @@ variogramST = function(formula, locations, data, ..., tlags = 0:15, cutoff,
 	t = twidth * tlags
 	if (progress)
 	  pb = txtProgressBar(style = 3, max = length(tlags))
+
 	if (requireNamespace("future.apply", quietly = TRUE)) {
   	ret <- split(seq(along.with = tlags), seq(along.with = tlags))
 		ret <- future.apply::future_lapply(X = ret,
@@ -228,6 +233,7 @@ variogramST.STIDF <- function (formula, data, tlags, cutoff,
     tmpInd <- matrix(NA,nrow=length(ind),4)
     tmpInd[,1] <- ind %% nData  # row number
     tmpInd[,2] <- (ind %/% nData)+1 # col number
+    
     if (requireNamespace("future.apply", quietly = TRUE)){
       tmpInd[,3] <- future.apply::future_apply(X = tmpInd[,1:2,drop=FALSE], MARGIN = 1, 
                                  FUN = function(x) spDists(data@sp[x[1]], data@sp[x[2]+x[1],]),
