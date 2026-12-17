@@ -8,7 +8,7 @@ Calculates the sample variogram from spatio-temporal data.
 variogramST(formula, locations, data, ..., tlags = 0:15,  cutoff,
 	width = cutoff/15, boundaries = seq(0, cutoff, width),
 	progress = interactive(), pseudo = TRUE, assumeRegular = FALSE, 
-	na.omit = FALSE)
+	na.omit = FALSE, cores = NULL)
 }
 \arguments{
 \item{formula}{formula, specifying the dependent variable.}
