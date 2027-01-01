@@ -1,8 +1,10 @@
-# version 2.1-7
+# version 2.2-0
 
 * moved parallel processing management to user, using `future::plan()`; #153 by @fjoudelat
 
 * fix range derivatives used by fit.variogram(); change range fits of Gaussian, Periodic, Wave, Hole and Logarithmic variograms #156 by @SpiliosDimakopoulos
+
+# version 2.1-7
 
 * fixes backwards compatibility of prodSum model; #150 
 

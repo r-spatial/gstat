@@ -1,7 +1,24 @@
+2027-01-01  edzer <edzer.pebesma@uni-muenster.de>
+
+	* NEWS.md: news; #153
+
+2027-01-01  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
+
+	* : Merge pull request #153 from fjoudelat/improve-parallel-future moved parallel processing management
+
 2027-01-01  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 
 	* : Merge pull request #156 from
 	SpiliosDimakopoulos/fix-range-derivatives fix range derivatives used by fit.variogram()
+
+2026-12-17  FranÃ§ois Joudelat <f.joudelat@itbfr.org>
+
+	* man/variogramST.Rd: variogramST cores : forgot argument in doc
+
+2026-12-17  FranÃ§ois Joudelat <f.joudelat@itbfr.org>
+
+	* R/variogramST.R, man/variogramST.Rd: variogramST cores
+	depreciation message
 
 2026-12-10  edzer <edzer.pebesma@uni-muenster.de>
 
@@ -21,6 +38,10 @@
 	* NEWS.md, inst/ChangeLog, tests/stars.R, tests/stars.Rout.save,
 	tests/windst.R, tests/windst.Rout.save,
 	vignettes/spatio-temporal-kriging.Rnw: address CRAN issues
+
+2026-11-30  FranÃ§ois Joudelat <f.joudelat@itbfr.org>
+
+	* R/variogramST.R: moved parallel processing management
 
 2026-11-20  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 
