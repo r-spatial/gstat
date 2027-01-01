@@ -53,6 +53,9 @@ krige0 <- function(formula, data, newdata, model, beta, y, ...,
     v0 = variogramLine(model, dist_vector = spDists(s, s0, ll),
                        covariance = TRUE)
     c0 = variogramLine(model, dist_vector = c(0), covariance = TRUE)$gamma
+    if (computeVar && fullCovariance)
+      C0 = variogramLine(model, dist_vector = spDists(s0, s0, ll),
+                         covariance = TRUE)
   } else {
     V = model(data, data, ...)
     v0 = model(data, newdata, ...)
@@ -64,12 +67,17 @@ krige0 <- function(formula, data, newdata, model, beta, y, ...,
       # ?check this: provide TWO arguments, so model(x,y) can target
       # eventually Y, instead of measurements Z=Y+e
       # with e measurement error term e
+      if (fullCovariance)
+        C0 = model(newdata, newdata, ...)
     }
   }
   if (!missing(beta)) { # sk:
     skwts = CHsolve(V, v0)
     if (computeVar)
-      var <- c0 - apply(v0*skwts, 2, sum)
+      var <- if (fullCovariance)
+          C0 - t(v0) %*% skwts
+        else
+          c0 - apply(v0*skwts, 2, sum)
   } else { # ok/uk -- need to estimate beta:
     skwts = CHsolve(V, cbind(v0, X))
     ViX = skwts[,-(1:nrow(s0))]
@@ -77,20 +85,17 @@ krige0 <- function(formula, data, newdata, model, beta, y, ...,
     beta = solve(t(X) %*% ViX, t(ViX) %*% y)
     if (computeVar) { 
       Q = t(x0) - t(ViX) %*% v0
-      var <- c0 - apply(v0*skwts, 2, sum) + 
-        apply(Q * CHsolve(t(X) %*% ViX, Q), 2, sum)
+      var <- if (fullCovariance)
+          C0 - t(v0) %*% skwts + t(Q) %*% CHsolve(t(X) %*% ViX, Q)
+        else
+          c0 - apply(v0*skwts, 2, sum) + 
+            apply(Q * CHsolve(t(X) %*% ViX, Q), 2, sum)
     }
   }
   pred = x0 %*% beta + t(skwts) %*% (y - X %*% beta)
-  if (computeVar) {
-    if (fullCovariance) {
-      corMat <- cov2cor(variogramLine(model, 
-                                      dist_vector = spDists(s0, s0), covariance = TRUE))
-      var <- corMat*matrix(sqrt(var) %x% sqrt(var), 
-                           nrow(corMat), ncol(corMat))
-    }
+  if (computeVar)
     list(pred = pred, var = var)
-  } else
+  else
     pred
 }
 

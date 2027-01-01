@@ -168,6 +168,8 @@ krigeST.df <- function(formula, data, newdata, modelList, beta, y, ...,
       d0 = data[1, 1, drop=FALSE]
     
     c0 = as.numeric(covfn.ST(d0, d0, modelList, separate = FALSE))
+    if (computeVar && fullCovariance)
+      C0 = covfn.ST(newdata, newdata, modelList, separate = FALSE)
   } else {
     V = modelList(data, data, ...)
     v0 = modelList(data, newdata, ...)
@@ -177,6 +179,8 @@ krigeST.df <- function(formula, data, newdata, modelList, beta, y, ...,
         stop("Varying target support (SpatialLines, SpatialPolygons) for kriging variance is not implemented.")
       c0 = as.numeric(modelList(newdata[1, drop=FALSE],
                                 newdata[1, drop=FALSE]))
+      if (fullCovariance)
+        C0 = modelList(newdata, newdata, ...)
     }
   }
   
@@ -186,7 +190,10 @@ krigeST.df <- function(formula, data, newdata, modelList, beta, y, ...,
     ViX = skwts[,-(1:npts)]
     skwts = skwts[,1:npts]
     if (computeVar)
-      var <- c0 - apply(v0*skwts, 2, sum)
+      var <- if (fullCovariance)
+          C0 - t(v0) %*% skwts
+        else
+          c0 - apply(v0*skwts, 2, sum)
   } else {
     if (!is.function(modelList) && (modelList$stModel == "separable" & separate))
       skwts <- STsolve(V, v0, X) # use Kronecker trick
@@ -201,14 +208,10 @@ krigeST.df <- function(formula, data, newdata, modelList, beta, y, ...,
       if(is.list(v0)) # in the separable case
         v0 = v0$Tm %x% v0$Sm
       Q = t(x0) - t(ViX) %*% v0
-      # suggested by Marius Appel
-      var = c0 - apply(v0 * skwts, 2, sum) + apply(Q * CHsolve(t(X) %*% ViX, Q), 2, sum)
-      if (fullCovariance) {
-        corMat <- cov2cor(covfn.ST(newdata, newdata, modelList))
-        var <- corMat*matrix(sqrt(var) %x% sqrt(var), nrow(corMat), ncol(corMat))
-        # var = c0 - t(v0) %*% skwts + t(Q) %*% CHsolve(t(X) %*% ViX, Q)
-        # return(list(pred=pred, var=var))
-      }
+      var = if (fullCovariance)
+          C0 - t(v0) %*% skwts + t(Q) %*% CHsolve(t(X) %*% ViX, Q)
+        else # suggested by Marius Appel
+          c0 - apply(v0 * skwts, 2, sum) + apply(Q * CHsolve(t(X) %*% ViX, Q), 2, sum)
     }
   }
   
