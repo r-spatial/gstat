@@ -1,5 +1,7 @@
 # version 2.1-7
 
+* fix range derivatives used by fit.variogram(); change range fits of Gaussian, Periodic, Wave, Hole and Logarithmic variograms #156 by @SpiliosDimakopoulos
+
 * fixes backwards compatibility of prodSum model; #150 
 
 # version 2.1-6

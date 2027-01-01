@@ -1,3 +1,27 @@
+2027-01-01  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
+
+	* : Merge pull request #156 from
+	SpiliosDimakopoulos/fix-range-derivatives fix range derivatives used by fit.variogram()
+
+2026-12-10  edzer <edzer.pebesma@uni-muenster.de>
+
+	* NEWS.md, R/circEmbed.R, R/get.contr.R, R/set.R,
+	R/stVariogramModels.R, R/turningLayers.R, R/variogram.default.R,
+	R/variogramST.R, man/fit.variogram.gls.Rd, man/gstat.Rd,
+	man/image.Rd, man/plot.pointPairs.Rd, man/predict.gstat.Rd,
+	man/variogram.Rd, man/variogramST.Rd, man/vgm.Rd, man/vgmArea.Rd,
+	man/vgmAreaST.Rd, man/vgmST.Rd, man/wind.Rd, src/block.c,
+	src/data.c, src/data.h, src/debug.h, src/getest.c, src/gls.c,
+	src/glvars.c, src/mapio.h, src/nsearch.c, src/reml.c, src/select.c,
+	src/sim.c, src/userio.h, src/vario.c, vignettes/gstat.Rnw,
+	vignettes/prs.Rnw, vignettes/st.Rnw: fix typo's
+
+2026-12-08  edzer <edzer.pebesma@uni-muenster.de>
+
+	* NEWS.md, inst/ChangeLog, tests/stars.R, tests/stars.Rout.save,
+	tests/windst.R, tests/windst.Rout.save,
+	vignettes/spatio-temporal-kriging.Rnw: address CRAN issues
+
 2026-11-20  Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 
 	* : Merge pull request #152 from fjoudelat/fix-128-second-attempt fix issue 128, no formatting
