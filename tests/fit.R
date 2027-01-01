@@ -5,3 +5,8 @@ v=variogram(log(zinc)~1,~x+y,meuse,cutoff=500,wi=100)
 v$gamma=c(0.5,1,2,3,3)
 fit.variogram(v, vgm(1, "Sph", 300, 0),warn.if.neg=TRUE)
 fit.variogram(v, vgm(1, "Sph", 300, 0),warn.if.neg=FALSE)
+# the fitted range should be the one with the smallest SSErr:
+v=variogram(log(zinc)~1,~x+y,meuse)
+f=fit.variogram(v, vgm(.5, "Gau", 300, .1))
+sse=function(r) attr(fit.variogram(v, vgm(.5, "Gau", r, .1), fit.ranges=FALSE), "SSErr")
+stopifnot(all.equal(f$range[2], optimize(sse, c(100, 2000), tol=1e-3)$minimum, tolerance=1e-2))

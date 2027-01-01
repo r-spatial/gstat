@@ -31,6 +31,11 @@ In fit.variogram(v, vgm(1, "Sph", 300, 0), warn.if.neg = TRUE) :
   model    psill   range
 1   Nug 0.000000    0.00
 2   Sph 7.878195 1567.77
+> # the fitted range should be the one with the smallest SSErr:
+> v=variogram(log(zinc)~1,~x+y,meuse)
+> f=fit.variogram(v, vgm(.5, "Gau", 300, .1))
+> sse=function(r) attr(fit.variogram(v, vgm(.5, "Gau", r, .1), fit.ranges=FALSE), "SSErr")
+> stopifnot(all.equal(f$range[2], optimize(sse, c(100, 2000), tol=1e-3)$minimum, tolerance=1e-2))
 > 
 > proc.time()
    user  system elapsed 
