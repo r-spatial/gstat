@@ -97,7 +97,7 @@ double fn_gaussian(double h, double *r) {
 double da_fn_gaussian(double h, double *r) {
 	double hr;
 	hr = h / (*r);
-	return (-hr /(*r)) * exp(-(hr * hr));
+	return (-2.0 * hr * hr / (*r)) * exp(-(hr * hr));
 }
 
 double fn_exponential(double h, double *r) {
@@ -144,7 +144,7 @@ double fn_periodic(double h, double *r) {
 }
 
 double da_fn_periodic(double h, double *r) {
-	return (2.0 * PI * h/((*r) * (*r))) * sin(2.0 * PI * h/(*r));
+	return (-2.0 * PI * h/((*r) * (*r))) * sin(2.0 * PI * h/(*r));
 }
 
 double fn_wave(double h, double *r) {
@@ -154,7 +154,9 @@ double fn_wave(double h, double *r) {
 }
 
 double da_fn_wave(double h, double *r) {
-	return cos(PI * h / (*r)) / (*r) - sin(PI * h / (*r)) / PI * h;
+	if (h == 0.0)
+		return 0.0;
+	return cos(PI * h / (*r)) / (*r) - sin(PI * h / (*r)) / (PI * h);
 }
 
 double fn_hole(double h, double *r) {
@@ -164,10 +166,11 @@ double fn_hole(double h, double *r) {
 }
 
 double da_fn_hole(double h, double *r) {
-	double hr, hr2;
+	double hr;
+	if (h == 0.0)
+		return 0.0;
 	hr = h/(*r);
-	hr2 = h/((*r)*(*r));
-	return hr2 * sin(hr) + hr * hr2 * cos(hr);
+	return cos(hr) / (*r) - sin(hr) / h;
 }
 
 double fn_logarithmic(double h, double *r) {
@@ -177,7 +180,9 @@ double fn_logarithmic(double h, double *r) {
 }
 
 double da_fn_logarithmic(double h, double *r) {
-	return 1/(*r);
+	if (h == 0.0)
+		return 0.0;
+	return 1/(h + *r);
 }
 
 double fn_power(double h, double *r) {
