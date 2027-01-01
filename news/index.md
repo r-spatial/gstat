@@ -1,5 +1,17 @@
 # Changelog
 
+## version 2.2-0
+
+- moved parallel processing management to user, using
+  [`future::plan()`](https://future.futureverse.org/reference/plan.html);
+  [\#153](https://github.com/r-spatial/gstat/issues/153) by
+  [@fjoudelat](https://github.com/fjoudelat)
+
+- fix range derivatives used by fit.variogram(); change range fits of
+  Gaussian, Periodic, Wave, Hole and Logarithmic variograms
+  [\#156](https://github.com/r-spatial/gstat/issues/156) by
+  [@SpiliosDimakopoulos](https://github.com/SpiliosDimakopoulos)
+
 ## version 2.1-7
 
 CRAN release: 2026-12-08

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gstat</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1-7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.2-0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,7 +42,7 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">variogramST</span><span class="op">(</span><span class="va">formula</span>, <span class="va">locations</span>, <span class="va">data</span>, <span class="va">...</span>, tlags <span class="op">=</span> <span class="fl">0</span><span class="op">:</span><span class="fl">15</span>,  <span class="va">cutoff</span>,</span>
 <span>  width <span class="op">=</span> <span class="va">cutoff</span><span class="op">/</span><span class="fl">15</span>, boundaries <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">cutoff</span>, <span class="va">width</span><span class="op">)</span>,</span>
 <span>  progress <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span>, pseudo <span class="op">=</span> <span class="cn">TRUE</span>, assumeRegular <span class="op">=</span> <span class="cn">FALSE</span>, </span>
-<span>  na.omit <span class="op">=</span> <span class="cn">FALSE</span>, cores <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<span>  na.omit <span class="op">=</span> <span class="cn">FALSE</span>, cores <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -99,7 +99,7 @@ are equal then yes, else no; 0: no; 1: yes.</p></dd>
 <dd><p>shall all <code>NA</code> values in the spatio-temporal variogram be dropped? In case where complete rows or columns in the variogram consists of <code>NA</code> only, <code>plot</code> might produce a distorted picture.</p></dd>
 
 <dt id="arg-cores">cores<a class="anchor" aria-label="anchor" href="#arg-cores"></a></dt>
-<dd><p>number of cores to use in parallel</p></dd>
+<dd><p>*deprecated* number of cores to use in parallel. Use future::plan instead.</p></dd>
 
 </dl></div>
     <div class="section level2">

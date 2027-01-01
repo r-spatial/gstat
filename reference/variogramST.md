@@ -8,7 +8,7 @@ Calculates the sample variogram from spatio-temporal data.
 variogramST(formula, locations, data, ..., tlags = 0:15,  cutoff,
   width = cutoff/15, boundaries = seq(0, cutoff, width),
   progress = interactive(), pseudo = TRUE, assumeRegular = FALSE, 
-  na.omit = FALSE, cores = 1)
+  na.omit = FALSE, cores = NULL)
 ```
 
 ## Arguments
@@ -92,7 +92,8 @@ variogramST(formula, locations, data, ..., tlags = 0:15,  cutoff,
 
 - cores:
 
-  number of cores to use in parallel
+  \*deprecated\* number of cores to use in parallel. Use future::plan
+  instead.
 
 ## Value
 
